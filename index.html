@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEGIS INTERNAL — TRANSMISSION: LISBON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Portuguese */
+      --pt: #3908f9;
+      --pt-dim: #1C0480;
+      --pt-glow: rgba(57, 8, 249, 0.18);
+      /* Australian */
+      --au: #FAB627;
+      --au-dim: rgba(250, 182, 39, 0.15);
+      /* Italian / Stiletto — Azzurro */
+      --it: #0066CC;
+      --it-dim: rgba(0, 102, 204, 0.15);
+      --it-border: rgba(0, 102, 204, 0.35);
+      /* Legacy aliases (header, footer, hero accents use portuguese) */
+      --red: #3908f9;
+      --red-dim: #1C0480;
+      --red-glow: rgba(57, 8, 249, 0.18);
+      --amber: #0066CC;
+      --amber-dim: rgba(0, 102, 204, 0.15);
+      --green: #2ECC71;
+      --green-dim: rgba(46, 204, 113, 0.12);
+      --gray: #8A8F94;
+      --gray-dim: rgba(138, 143, 148, 0.1);
+      --white: #E8E8E8;
+      --white-dim: rgba(232, 232, 232, 0.55);
+      --bg: #0A0B0D;
+      --bg-card: #0F1114;
+      --bg-card2: #13161A;
+      --border: rgba(255,255,255,0.07);
+      --border-strong: rgba(255,255,255,0.14);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Share Tech Mono', monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* SCANLINE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.03) 2px,
+        rgba(0,0,0,0.03) 4px
+      );
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* NOISE TEXTURE */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 998;
+      opacity: 0.5;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: rgba(10,11,13,0.92);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+
+    .header-logo {
+      font-family: 'Orbitron', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--red);
+    }
+
+    .header-meta {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--gray);
+      text-align: right;
+    }
+
+    .header-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--green);
+    }
+
+    .pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 5rem 2rem 3rem;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      color: var(--red);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-eyebrow::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--red-dim), transparent);
+    }
+
+    .hero-title {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title span {
+      color: var(--red);
+    }
+
+    .hero-sub {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--gray);
+      margin-bottom: 3rem;
+    }
+
+    .transmission-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1px;
+      border: 1px solid var(--border);
+      background: var(--border);
+      margin-bottom: 4rem;
+    }
+
+    .meta-cell {
+      background: var(--bg-card);
+      padding: 0.9rem 1.1rem;
+    }
+
+    .meta-label {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--gray);
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--white);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── BODY ── */
+    .content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+
+    /* ── OPENING ── */
+    .opening {
+      margin-bottom: 3.5rem;
+      padding: 1.5rem;
+      border-left: 2px solid var(--red-dim);
+      background: var(--bg-card);
+    }
+
+    .opening p {
+      font-size: 13px;
+      line-height: 1.9;
+      color: var(--white-dim);
+    }
+
+    .opening p + p { margin-top: 1rem; }
+
+    .opening strong {
+      color: var(--white);
+      font-weight: 400;
+    }
+
+    /* ── CANDIDATE CARDS ── */
+    .section-label {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .candidates { display: flex; flex-direction: column; gap: 2px; margin-bottom: 4rem; }
+
+    .candidate {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: border-color 0.25s;
+    }
+
+    .candidate:hover { border-color: var(--border-strong); }
+
+    .candidate-header {
+      display: flex;
+      align-items: stretch;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .candidate-index {
+      font-family: 'Orbitron', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 0.9rem 1rem;
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      color: var(--gray);
+      min-width: 54px;
+      justify-content: center;
+    }
+
+    .candidate-id {
+      padding: 0.7rem 1rem;
+      flex: 1;
+    }
+
+    .candidate-codename {
+      font-family: 'Orbitron', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .candidate-origin {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--gray);
+      margin-top: 2px;
+    }
+
+    .candidate-badge {
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      padding: 3px 10px;
+      border: 1px solid;
+    }
+
+    .badge-red { border-color: var(--pt); color: var(--pt); }
+    .badge-pt  { border-color: var(--pt); color: var(--pt); }
+    .badge-au  { border-color: var(--au); color: var(--au); }
+    .badge-gray { border-color: var(--gray); color: var(--gray); }
+
+    .candidate-body {
+      padding: 1.25rem 1.25rem 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .candidate-text {
+      font-size: 12.5px;
+      line-height: 1.85;
+      color: var(--white-dim);
+    }
+
+    .candidate-text p + p { margin-top: 0.75rem; }
+
+    .candidate-text strong {
+      color: var(--white);
+      font-weight: 400;
+    }
+
+    .qualifications {
+      min-width: 200px;
+      border: 1px solid var(--border);
+      background: var(--bg-card2);
+    }
+
+    .qual-header {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--gray);
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .qual-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.4rem 0.75rem;
+      font-size: 11px;
+      color: var(--white-dim);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .qual-item:last-child { border-bottom: none; }
+
+    .qual-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--pt);
+      flex-shrink: 0;
+    }
+
+    .qual-dot.pt   { background: var(--pt); }
+    .qual-dot.au   { background: var(--au); }
+    .qual-dot.gray { background: var(--gray); }
+
+    /* ── STILETTO — SPECIAL BLOCK ── */
+    .stiletto-section { margin-bottom: 4rem; }
+
+    .stiletto-section .section-label {
+      color: var(--it);
+      border-color: var(--it-dim);
+    }
+
+    .stiletto-card {
+      border: 1px solid var(--it-border);
+      background: var(--bg-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stiletto-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--it), transparent);
+    }
+
+    .stiletto-warning {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0.75rem 1.25rem;
+      background: rgba(0, 102, 204, 0.06);
+      border-bottom: 1px solid var(--it-dim);
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      color: var(--it);
+    }
+
+    .stiletto-warning-icon {
+      width: 16px;
+      height: 16px;
+      border: 1px solid var(--it);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+
+    .stiletto-header {
+      padding: 1.5rem 1.25rem 1.25rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .stiletto-name {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(22px, 4vw, 36px);
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      color: var(--it);
+      margin-bottom: 4px;
+    }
+
+    .stiletto-name-sub {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      color: var(--gray);
+    }
+
+    .stiletto-body {
+      padding: 1.5rem 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .stiletto-text {
+      font-size: 13px;
+      line-height: 1.95;
+      color: var(--white-dim);
+    }
+
+    .stiletto-text p + p { margin-top: 1rem; }
+
+    .stiletto-text strong {
+      color: var(--it);
+      font-weight: 400;
+    }
+
+    .stiletto-classified {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .classified-row {
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.8rem;
+    }
+
+    .classified-label {
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: var(--gray);
+      margin-bottom: 3px;
+    }
+
+    .classified-value {
+      font-size: 11px;
+      color: var(--white-dim);
+    }
+
+    .classified-value.redacted {
+      background: var(--white-dim);
+      color: transparent;
+      user-select: none;
+      letter-spacing: 0;
+      border-radius: 2px;
+    }
+
+    .classified-value.amber { color: var(--amber); }
+
+    .stiletto-condition {
+      margin-top: 1.5rem;
+      padding: 1rem 1.25rem;
+      background: rgba(0, 102, 204, 0.05);
+      border: 1px solid var(--it-dim);
+    }
+
+    .condition-header {
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      color: var(--it);
+      margin-bottom: 0.6rem;
+    }
+
+    .condition-text {
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--white-dim);
+    }
+
+    .condition-text strong { color: var(--it); font-weight: 400; }
+
+    /* ── CLOSING ── */
+    .closing {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .closing-text {
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--white-dim);
+      max-width: 480px;
+    }
+
+    .closing-text strong { color: var(--white); font-weight: 400; }
+
+    .closing-sig {
+      text-align: right;
+    }
+
+    .sig-name {
+      font-family: 'Orbitron', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--red);
+    }
+
+    .sig-rank {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--gray);
+      margin-top: 2px;
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .footer-text {
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: var(--gray);
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in:nth-child(1) { animation-delay: 0.1s; }
+    .fade-in:nth-child(2) { animation-delay: 0.25s; }
+    .fade-in:nth-child(3) { animation-delay: 0.4s; }
+    .fade-in:nth-child(4) { animation-delay: 0.55s; }
+    .fade-in:nth-child(5) { animation-delay: 0.7s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .candidate-body,
+      .stiletto-body { grid-template-columns: 1fr; }
+      .qualifications,
+      .stiletto-classified { min-width: unset; }
+      .hero { padding: 3rem 1.25rem 2rem; }
+      .content { padding: 0 1.25rem 4rem; }
+      .site-header { padding: 0.75rem 1.25rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in { animation: none; opacity: 1; transform: none; }
+      .pulse { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-logo">AEGIS // INTERNAL</div>
+    <div class="header-status">
+      <div class="pulse"></div>
+      SECURE CHANNEL ACTIVE
+    </div>
+    <div class="header-meta">
+      CLASSIFICATION: RESTRICTED<br>
+      CHANNEL: SKULL → ASSAULT
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow">ENCRYPTED TRANSMISSION · FIELD REPORT</div>
+    <h1 class="hero-title">OPERATION<br><span>LISBON</span></h1>
+    <p class="hero-sub">CANDIDATE ASSESSMENT · TALENT ACQUISITION REPORT</p>
+
+    <div class="transmission-meta">
+      <div class="meta-cell">
+        <div class="meta-label">FROM</div>
+        <div class="meta-value">SKULL // Danilo Oliveira</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-label">TO</div>
+        <div class="meta-value">ASSAULT // Brian Allen</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-label">PRIORITY</div>
+        <div class="meta-value" style="color: var(--red);">URGENT</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-label">STATUS</div>
+        <div class="meta-value" style="color: var(--green);">DELIVERED · ENCRYPTED</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BODY -->
+  <main class="content">
+
+    <!-- OPENING -->
+    <div class="opening fade-in">
+      <p>Assault.</p>
+      <p>The scouting is done. Or nearly. What I have is enough to warrant this transmission — the kind you don't send unless you mean it.</p>
+      <p>Three names. Two certainties and one condition that changes everything. Read this carefully. <strong>Do not share beyond Command.</strong></p>
+    </div>
+
+    <!-- CANDIDATES -->
+    <div class="section-label fade-in">CANDIDATE DOSSIERS — ACTIVE SCOUTING</div>
+
+    <div class="candidates fade-in">
+
+      <!-- CANDIDATE 01 -->
+      <div class="candidate">
+        <div class="candidate-header">
+          <div class="candidate-index">01</div>
+          <div class="candidate-id">
+            <div class="candidate-codename" style="color: var(--pt);">UNDESIGNATED · PORTUGUESE</div>
+            <div class="candidate-origin">ORIGIN: PORTUGAL · STATUS: PENDING CLEARANCE</div>
+          </div>
+          <div class="candidate-badge">
+            <span class="badge badge-pt">HIGH PRIORITY</span>
+          </div>
+        </div>
+        <div class="candidate-body">
+          <div class="candidate-text">
+            <p>She has teeth, Brian. The kind that don't show until it's already too late for the other person.</p>
+            <p>Her specialist record is the cleanest I've seen come through this process in years. DAE certified. Underwater Combat Tactics — not a course, a specialty. She excels in Intelligence Gathering, trained in Counter-Intelligence, and ran Unconventional Warfare scenarios that, frankly, I'd have struggled with. Top of her class in aquatic operations — and that class wasn't assembled from volunteers.</p>
+            <p>She'd slot directly into my unit on infiltration operations. The kind of work that doesn't make it into official reports. She understands what that means and she didn't flinch.</p>
+            <p>One more thing: she doesn't talk much. <strong>Reken will approve.</strong> You will too, once you meet her. Trust me on this one.</p>
+          </div>
+          <div class="qualifications">
+            <div class="qual-header">SPECIALIST RECORD</div>
+            <div class="qual-item"><div class="qual-dot pt"></div>DAE Specialist</div>
+            <div class="qual-item"><div class="qual-dot pt"></div>Underwater Combat</div>
+            <div class="qual-item"><div class="qual-dot pt"></div>Intelligence Gathering</div>
+            <div class="qual-item"><div class="qual-dot pt"></div>Counter-Intelligence</div>
+            <div class="qual-item"><div class="qual-dot pt"></div>Unconventional Warfare</div>
+            <div class="qual-item"><div class="qual-dot pt"></div>Aquatic Ops — TOP CLASS</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CANDIDATE 02 -->
+      <div class="candidate">
+        <div class="candidate-header">
+          <div class="candidate-index">02</div>
+          <div class="candidate-id">
+            <div class="candidate-codename" style="color: var(--au);">UNDESIGNATED · AUSTRALIAN</div>
+            <div class="candidate-origin">ORIGIN: AUSTRALIA · STATUS: SCOUT CONTACT — PENDING</div>
+          </div>
+          <div class="candidate-badge">
+            <span class="badge badge-au">ASSESSMENT OPEN</span>
+          </div>
+        </div>
+        <div class="candidate-body">
+          <div class="candidate-text">
+            <p>Scout's been quiet. Too quiet. Even for Scout.</p>
+            <p>What I have is thin — and I don't like sending thin, but you need to know this name exists. CQB specialist. Aggressive close-quarters doctrine. An "unconventional approach to engagements." That's the exact phrasing in her file. I don't know yet if that means creative or reckless. There's a narrow corridor between those two things and not everyone walks it cleanly.</p>
+            <p>She hasn't reached out since the initial contact. That either means she's careful — or she's already measuring us as much as we're measuring her.</p>
+            <p>I'll know more when she decides to show herself. <strong>If she decides.</strong></p>
+          </div>
+          <div class="qualifications">
+            <div class="qual-header">KNOWN QUALIFICATIONS</div>
+            <div class="qual-item"><div class="qual-dot au"></div>CQB Specialist</div>
+            <div class="qual-item"><div class="qual-dot au"></div>Aggressive Entry Doctrine</div>
+            <div class="qual-item"><div class="qual-dot au"></div>Unconventional Engagement</div>
+            <div class="qual-header" style="margin-top: 2px;">UNCONFIRMED</div>
+            <div class="qual-item" style="opacity: 0.45;"><div class="qual-dot gray"></div>— REDACTED —</div>
+            <div class="qual-item" style="opacity: 0.45;"><div class="qual-dot gray"></div>— REDACTED —</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- STILETTO -->
+    <div class="stiletto-section fade-in">
+      <div class="section-label">PRIORITY ADDENDUM — EYES ONLY</div>
+
+      <div class="stiletto-card">
+        <div class="stiletto-warning">
+          <div class="stiletto-warning-icon">!</div>
+          UNSCHEDULED CONTACT · UNSOLICITED RESPONSE · TREAT WITH EXTREME CARE
+        </div>
+
+        <div class="stiletto-header">
+          <div class="stiletto-name">STILETTO</div>
+          <div class="stiletto-name-sub">IDENTITY CLASSIFIED · CLEARANCE LEVEL: ABOVE COMMAND</div>
+        </div>
+
+        <div class="stiletto-body">
+          <div>
+            <div class="stiletto-text">
+              <p>She responded.</p>
+              <p>Brian, I want you to understand what that sentence means before you read the rest of this. <strong>Stiletto does not respond.</strong> Not to recruitment cycles, not to field inquiries, not to direct requests from Command. She hasn't been on a roster in years — not because she wasn't wanted, but because she decided she was done, and when Stiletto decides something, the conversation ends there. Every organisation that's tried to bring her in since has walked away with nothing but the silence of a closed door.</p>
+              <p>She responded to us.</p>
+              <p>Sicily is cleared. Access granted. The operation we've been circling for months — she's opened the gate. But she didn't hand us the key. <strong>She is the key.</strong> One condition, stated once, not repeated: she oversees the operation. Personally. Not as an advisor. Not as a liaison. As the one who decides when it begins, how it runs, and when it ends.</p>
+              <p>You can decline. I am not recommending that. Whoever Stiletto is — whatever she's been doing in the silence since she left — she just told us something important by reaching out at all. <strong>She chose us.</strong> That does not happen by accident. That does not happen at all.</p>
+              <p>This changes things, Brian. Decide carefully. <strong>We will not get a second call.</strong></p>
+            </div>
+
+            <div class="stiletto-condition">
+              <div class="condition-header">STATED CONDITION — VERBATIM</div>
+              <div class="condition-text">
+                <strong>"She oversees the operation."</strong><br>
+                Scope: full authority. Duration: operation-bound. Negotiability: none.
+              </div>
+            </div>
+          </div>
+
+          <div class="stiletto-classified">
+            <div class="classified-row">
+              <div class="classified-label">CODENAME</div>
+              <div class="classified-value" style="color: var(--it);">STILETTO</div>
+            </div>
+            <div class="classified-row">
+              <div class="classified-label">ORIGIN</div>
+              <div class="classified-value redacted">— REDACTED —</div>
+            </div>
+            <div class="classified-row">
+              <div class="classified-label">SPECIALISATION</div>
+              <div class="classified-value redacted">— REDACTED —</div>
+            </div>
+            <div class="classified-row">
+              <div class="classified-label">LAST ACTIVE</div>
+              <div class="classified-value redacted">— REDACTED —</div>
+            </div>
+            <div class="classified-row">
+              <div class="classified-label">CONTACT INITIATED BY</div>
+              <div class="classified-value" style="color: var(--it);">HER</div>
+            </div>
+            <div class="classified-row">
+              <div class="classified-label">CLEARANCE</div>
+              <div class="classified-value" style="color: var(--it);">ABOVE COMMAND</div>
+            </div>
+            <div class="classified-row">
+              <div class="classified-label">ROSTER STATUS</div>
+              <div class="classified-value" style="color: var(--green);">CONDITIONAL · PENDING</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLOSING -->
+    <div class="closing fade-in">
+      <div class="closing-text">
+        <p>Awaiting your orders, Assault. The Portuguese candidate is ready when you are. The Australian is a question that will answer itself in time. <strong>Stiletto is a door that is open right now</strong> — and I have no idea how long that lasts.</p>
+        <p style="margin-top: 0.75rem;">Do not take too long.</p>
+      </div>
+      <div class="closing-sig">
+        <div class="sig-name">— SKULL</div>
+        <div class="sig-rank">Danilo Oliveira · AEGIS Field Division</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-text">AEGIS INTERNAL NETWORK · ENCRYPTED CHANNEL</div>
+    <div class="footer-text">UNAUTHORISED ACCESS IS A FEDERAL OFFENCE</div>
+    <div class="footer-text">END OF TRANSMISSION</div>
+  </footer>
+
+</body>
+</html>
